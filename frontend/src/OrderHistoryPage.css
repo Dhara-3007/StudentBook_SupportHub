@@ -1,0 +1,316 @@
+/* Reset and Fonts */
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* Page Layout */
+.order-history-page {
+  display: flex;
+  flex-direction: column;
+  background-color: #f4f4f4;
+  min-height: 100vh;
+}
+
+/* Navbar (Menubar) */
+.menubar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #ca1717;
+  padding: 5px 0.1px;
+  color: white;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  left: 0;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  margin-left: 20px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: white;
+  font-size: 10px;
+  margin-right: 20px;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: lightgray;
+}
+
+.nav-links button {
+  background-color: #f44336;
+  color: white;
+  border: none;
+  padding: 8px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  margin-right: 15px;
+}
+
+.nav-links button:hover {
+  background-color: #d32f2f;
+}
+
+/* Content Wrapper */
+.page-content {
+  margin-top: 70px; /* Adjust to navbar height */
+  padding: 20px;
+}
+
+/* Heading */
+.order-history-heading {
+  text-align: center;
+  margin-top: 80px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #333;
+}
+
+/* Orders List */
+.orders-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+}
+
+/* Username Display */
+.username-box {
+  position: absolute;
+  top: 90px;
+  right: 30px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #333;
+}
+
+/* Book Image */
+.book-image {
+  width: 200px;
+  height: auto;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 4px;
+  background-color: #fff;
+  object-fit: contain;
+  display: block;
+}
+
+/* Table Layout (Desktop) */
+@media (min-width: 769px) {
+  .orders-table {
+    display: table;
+    width: 200%;
+    height: auto;
+    max-width: 1500px;
+    border-collapse: collapse;
+    background-color: white;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  .orders-table th,
+  .orders-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+    font-size: 20px;
+  }
+
+  .orders-table th {
+    background-color: #1B4242;
+    color: white;
+    font-size: 15px;
+  }
+
+  .orders-table tr:hover {
+    background-color: #f1f1f1;
+  }
+
+  .orders-cards {
+    display: none;
+  }
+}
+
+/* Cards Layout (Mobile) */
+@media (max-width: 768px) {
+  .orders-table {
+    display: none;
+  }
+
+  .orders-cards {
+    display: block;
+    padding: 10px;
+  }
+
+  .order-card {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin-bottom: 15px;
+    padding: 15px;
+  }
+
+  .book-image {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .status-badge {
+    font-size: 0.85rem;
+    padding: 4px 8px;
+    border-radius: 5px;
+  }
+
+  .rating-section button {
+    margin-top: 8px;
+  }
+
+  .star-rating {
+    font-size: 1.5rem;
+    color: gold;
+  }
+}
+
+/* Status Badges */
+.status-badge {
+  padding: 4px 10px;
+  border-radius: 5px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: white;
+  text-transform: capitalize;
+}
+
+.status-badge.pending { background-color: orange; }
+.status-badge.approved { background-color: #0275d8; }
+.status-badge.shipping { background-color: #16a8dd; }
+.status-badge.delivered { background-color: #5cb85c; }
+.status-badge.completed { background-color: green; }
+.status-badge.cancelled { background-color: red; }
+
+/* Star Rating */
+.star-rating {
+  display: inline-block;
+  direction: ltr;
+  font-size: 1.3rem;
+  unicode-bidi: bidi-override;
+  cursor: pointer;
+  color: #ccc;
+}
+
+.star-rating .star {
+  margin-right: 2px;
+  transition: color 0.2s;
+}
+
+.star-rating .star.full {
+  color: gold;
+}
+
+/* Popup Styling */
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.popup-content {
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 500px;
+  width: 100%;
+  text-align: center;
+}
+
+textarea {
+  width: 100%;
+  height: 100px;
+  margin-bottom: 20px;
+}
+
+/* Book Card (if used elsewhere) */
+.book-card {
+  width: 300px;
+  padding: 16px;
+  text-align: center;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Pagination */
+.pagination-controls {
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+.pagination-controls button {
+  background-color: #1B4242;
+  border: none;
+  color: white;
+  padding: 8px 16px;  /* smaller padding for Prev/Next */
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.pagination-controls button:disabled {
+  background-color: #9abccb;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.pagination-controls button:hover:not(:disabled) {
+  background-color: #9EC8B9;
+}
+
+/* Style for page number spans */
+.pagination-controls span {
+  font-weight: normal;
+  font-size: 1.2rem;
+  color: blue;
+  cursor: pointer;
+  user-select: none;
+  padding: 0 6px;
+  transition: color 0.3s ease;
+}
+
+.pagination-controls span:hover {
+  color: #0a5f9d;
+}
+
+/* Active page number style overrides inline styles in React, but just in case */
+.pagination-controls span.active {
+  color: black;
+  font-weight: bold;
+}

@@ -1,0 +1,131 @@
+/* Container to center the form vertically and horizontally */
+.buy-page {
+  min-height: 100vh;
+  background-color: #f4f4f4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 70px; /* space for fixed navbar */
+  padding-bottom: 40px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Navbar override (optional, you can keep your bootstrap styling) */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 999;
+}
+
+/* Heading style */
+.buy-heading {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #1B4242;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+/* Form container similar to signup-card */
+.buyer-form {
+  background-color: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  padding: 30px 40px;
+  max-width: 500px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: transform 0.2s ease-in-out;
+  font-size: 18px;
+}
+
+.buyer-form:hover {
+  transform: scale(1.02);
+}
+
+/* Labels and inputs styling */
+.buyer-form label {
+  display: flex;
+  flex-direction: column;
+  font-weight: 600;
+  color: #1B4242;
+}
+
+/* Text inputs and textarea styling */
+.buyer-form input[type="text"],
+.buyer-form textarea,
+.buyer-form select {
+  margin-top: 6px;
+  padding: 12px 15px;
+  font-size: 18px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  color: #333;
+  resize: vertical;
+  transition: border-color 0.3s ease;
+}
+
+.buyer-form input[type="text"]:focus,
+.buyer-form textarea:focus,
+.buyer-form select:focus {
+  outline: none;
+  border-color: #9EC8B9;
+  box-shadow: 0 0 8px #9EC8B9;
+}
+
+/* Buttons styling */
+.buyer-form button {
+  background-color: #1B4242;
+  color: white;
+  border: none;
+  font-size: 20px;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  margin-top: 10px;
+  width: 100%;
+  font-weight: 600;
+}
+
+.buyer-form button:hover:not(:disabled) {
+  background-color: #9EC8B9;
+  box-shadow: 0 0 10px #9EC8B9;
+  color: white;
+}
+
+.buyer-form button:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+  box-shadow: none;
+  color: #666666;
+}
+
+/* Popup message styling (reuse your success message) */
+.popup-message {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  background-color: #4caf50;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 6px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  z-index: 999;
+  animation: fadein 0.3s ease, fadeout 0.5s ease 2.5s;
+  font-weight: 500;
+  font-size: 16px;
+}
+
+@keyframes fadein {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeout {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-10px); }
+}

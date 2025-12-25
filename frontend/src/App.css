@@ -1,0 +1,50 @@
+body {
+  background: linear-gradient(270deg, #727D73, #AAB99A, #D0DDD0, #F0F0D7);
+  background-size: 600% 600%; 
+  animation: gradientAnimation 8s ease infinite;
+  margin: 0;
+  min-height: 100vh;
+}
+
+@keyframes gradientAnimation {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+h2{
+  color:#1B4242;
+  font-size: 50px;
+
+}
+p{
+    font-size: 30px;
+}
+.card {
+  border: none;
+  border-radius: 16px;
+  transition: transform 0.2s ease-in-out;
+}
+
+.card:hover {
+  transform: scale(1.01);
+}
+
+.btn-custom {
+  background-color: #1B4242; 
+  color: white;
+  border: none;
+  font-size: 25px;
+  transition: background-color 0.3s ease;
+}
+
+.btn-custom:hover {
+  background-color: #9EC8B9; 
+  color: white;
+}
+
